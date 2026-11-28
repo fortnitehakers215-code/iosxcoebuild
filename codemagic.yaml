@@ -1,0 +1,26 @@
+# Codemagic build: compiles on a Mac, signs with your files, publishes an install page.
+# Set up the variable groups below in Codemagic: App settings → Environment variables.
+workflows:
+  build-install:
+    name: Build & install
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      groups:
+        - signing     # CERTIFICATE_P12_BASE64, P12_PASSWORD, PROVISIONING_PROFILE_BASE64
+        - cloudflare  # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+      vars:
+        DEFAULT_BUNDLE_ID: com.example.app   # used only with a wildcard (*) profile
+        PAGES_PROJECT: cloud-xcode           # your install page: cloud-xcode.pages.dev
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+    scripts:
+      - name: Build, sign and publish
+        script: bash scripts/codemagic_build.sh
+    artifacts:
+      - App.ipa
