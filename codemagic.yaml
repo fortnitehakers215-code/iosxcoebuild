@@ -7,8 +7,8 @@ workflows:
     max_build_duration: 30
     environment:
       groups:
-        - signing     # CERTIFICATE_P12_BASE64, P12_PASSWORD, PROVISIONING_PROFILE_BASE64
-        - cloudflare  # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+        - Signing     # P12 (base64 .p12), Provision (base64 .mobileprovision), optional P12_PASSWORD
+        - Cloudflare  # Apitoken, Accountid
       vars:
         DEFAULT_BUNDLE_ID: com.example.app   # used only with a wildcard (*) profile
         PAGES_PROJECT: cloud-xcode           # your install page: cloud-xcode.pages.dev

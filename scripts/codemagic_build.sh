@@ -9,6 +9,12 @@
 set -euo pipefail
 
 cd "${CM_BUILD_DIR:-$(pwd)}"
+# Accept the short variable names used in Codemagic as well as the long ones.
+CERTIFICATE_P12_BASE64="${CERTIFICATE_P12_BASE64:-${P12:-}}"
+PROVISIONING_PROFILE_BASE64="${PROVISIONING_PROFILE_BASE64:-${Provision:-${PROVISION:-}}}"
+P12_PASSWORD="${P12_PASSWORD:-${P12_Password:-${Password:-}}}"
+export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN:-${Apitoken:-${APITOKEN:-${ApiToken:-}}}}"
+export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-${Accountid:-${ACCOUNTID:-${AccountId:-${AccountID:-}}}}}"
 WORK="${TMPDIR:-/tmp}/cloud-xcode"
 rm -rf "$WORK" && mkdir -p "$WORK"
 BUILD_NO="${BUILD_NUMBER:-1}"

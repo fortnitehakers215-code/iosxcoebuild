@@ -27,11 +27,11 @@ Every push to `main` builds the app on a Codemagic Mac, signs it with your certi
 
   | Group | Variable | Value |
   |---|---|---|
-  | `signing` | `CERTIFICATE_P12_BASE64` | your .p12, base64-encoded |
-  | `signing` | `P12_PASSWORD` | the .p12 password |
-  | `signing` | `PROVISIONING_PROFILE_BASE64` | your .mobileprovision, base64-encoded |
-  | `cloudflare` | `CLOUDFLARE_API_TOKEN` | the token from step 2 |
-  | `cloudflare` | `CLOUDFLARE_ACCOUNT_ID` | the account ID from step 2 |
+  | `Signing` | `P12` | your .p12, base64-encoded |
+  | `Signing` | `P12_PASSWORD` | the .p12 password (skip if it has none) |
+  | `Signing` | `Provision` | your .mobileprovision, base64-encoded |
+  | `Cloudflare` | `Apitoken` | the token from step 2 |
+  | `Cloudflare` | `Accountid` | the account ID from step 2 |
 
   For base64 text, use the Cloud Xcode kit page, which encodes a file on your phone without uploading it. On a Mac, run `base64 -i file.p12 | pbcopy`.
 - Tap **Start new build**, or push a change.
