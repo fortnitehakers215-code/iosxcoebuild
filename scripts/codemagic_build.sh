@@ -45,10 +45,14 @@ if $SIGNED; then
     curl -fsSL -o "$WORK/$ca.cer" "https://www.apple.com/certificateauthority/$ca.cer" \
       && security import "$WORK/$ca.cer" -k "$KEYCHAIN" -A >/dev/null || true
   done
-  if ! security import "$WORK/cert.p12" -P "${P12_PASSWORD:-}" -A -t cert -f pkcs12 -k "$KEYCHAIN"; then
-    echo "❌ Couldn't import the .p12. Check P12_PASSWORD. If it was exported with OpenSSL 3, re-export it with -legacy."
-    exit 1
+  echo "Decoded .p12: $(wc -c < "$WORK/cert.p12" | tr -d ' ') bytes · profile: $(wc -c < "$WORK/profile.mobileprovision" | tr -d ' ') bytes"
+  if ! security import "$WORK/cert.p12" -P "${P12_PASSWORD:-}" -A -t cert -f pkcs12 -k "$KEYCHAIN" >/dev/null 2>&1; then
+    echo "macOS couldn't read this .p12 directly (newer format or password) — converting it…"
+    bash scripts/p12_legacy.sh "$WORK/cert.p12" "$WORK/cert-legacy.p12" "$WORK/legacy.pass"
+    security import "$WORK/cert-legacy.p12" -P "$(cat "$WORK/legacy.pass")" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+    rm -f "$WORK/cert-legacy.p12" "$WORK/legacy.pass"
   fi
+  echo "Certificate imported."
   security set-key-partition-list -S apple-tool:,apple: -k "$KC_PASS" "$KEYCHAIN" >/dev/null
   # shellcheck disable=SC2046  # keychain paths have no spaces; splitting is intended
   security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
